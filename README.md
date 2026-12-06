@@ -1,44 +1,77 @@
 # Sitanshu Store
 
-A small, responsive, framework-free storefront for **Sitanshu Store — Books · Ideas · Creativity**. The project is intentionally plain HTML, CSS and JavaScript so it is straightforward to maintain.
+A responsive, framework-free storefront for **Sitanshu Store — Books · Ideas · Creativity**. It keeps the original three main pages (`index.html`, `about.html`, `contact.html`); product details and guest checkout use accessible dialogs, not extra pages.
 
 ## Run locally
 
-There is no build step or package install. Serve this folder over HTTP (rather than opening individual files with `file://`, which may restrict browser storage and checkout requests):
+No build step or package install is needed. Serve over HTTP so browser storage works:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. The home, about and contact pages are `index.html`, `about.html` and `contact.html`. Checkout is an accessible dialog, not a fourth page.
+Open `http://localhost:8000`. Wishlist and cart are saved in localStorage for this browser.
 
-## Add or edit products
+## Manage products (beginner guide)
 
-Edit `window.STORE_PRODUCTS` in `products.js`. Each entry has an `id`, `title`, `category`, `description`, `price`, `image`, `imageAlt` and `type` (`physical` or `digital`). Optional fields include `originalPrice`, `featured`, `fileFormats` for digital products, and `rating` / `reviewCount` only when genuine review data exists. The catalogue currently contains illustrative starter content and sample prices: replace it with real product listings before launch. Product images currently use remote Unsplash image URLs; replace them with licensed store-owned assets for production.
+Edit `window.STORE_PRODUCTS` in `products.js`. Each object is a direct Sitanshu Store product. Keep `id` unique; use `price` as a number of **Indian rupees** (149 displays using INR formatting), not a string with a currency symbol. Change title, category, complete description, price and image path to your actual offering. Add categories to `STORE_CATEGORIES` if needed.
 
-Categories are configured in `window.STORE_CATEGORIES`. No rating is shown when the product has no supplied rating data; the sample products do not claim customer reviews.
+### Add a physical book
 
-## Checkout and Razorpay: backend required
+Copy an object and use `type: "physical"`. Set `format`, `availability`, and a clear image alt text. Physical checkout asks for shipping details, but no shipping fee is guessed in the browser.
 
-The storefront does **not** collect card details, load a Razorpay secret, claim that payment succeeded, or grant downloads. On checkout submit it sends product IDs, quantities and customer/shipping details to the same-origin endpoint configured by `window.STORE_CHECKOUT_ENDPOINT` in `products.js` (default: `/api/checkout/session`). With the current static repository this endpoint does not exist, so the page clearly reports that secure checkout is unavailable and that no payment was taken.
+```js
+{ id: "book-001", title: "My Printed Book", category: "Books",
+  description: "Write the full, accurate description here.", price: 299,
+  image: "assets/books/book-cover.jpg", imageAlt: "My Printed Book cover",
+  type: "physical", format: "Paperback", availability: "Available" }
+```
 
-A production backend should:
+### Add an ebook or digital product / template
 
-1. Re-read product IDs and prices from a trusted server-side catalogue; never trust browser prices or totals.
-2. Validate stock, product type, quantity and shipping destinations, then create a pending order.
-3. Create a Razorpay order using server-side credentials stored only in environment variables / a secrets manager. Return a short-lived hosted checkout URL as `{ "checkoutUrl": "https://…" }` to the browser. Do not expose the Razorpay key secret.
-4. Verify the Razorpay signature and payment status on the server (and reconcile signed webhooks idempotently) before marking an order paid. Browser redirects are not proof of payment.
-5. Only after verified payment, issue a short-lived, authorized download link for digital files stored privately (PDF, ZIP, EPUB, etc.). Never put protected files or permanent download URLs in this static catalogue.
-6. For physical items, persist the validated shipping address, calculate shipping/tax server-side and provide fulfillment and delivery updates.
+Use `type: "digital"`, add `fileFormats` (for example `[`PDF`]` as ` ["PDF"]`) and the format. **Never place private file URLs or downloadable paid files in this public repository.** The server must issue access only after payment verification.
 
-Keep test and live credentials separate. Configure HTTPS, rate limiting, input validation, CSRF/origin protections as appropriate, privacy/retention rules, order emails, cancellation/refund handling and operational monitoring before accepting live orders. No backend credentials were provided, so Razorpay and verified digital delivery remain pending.
+```js
+{ id: "digital-001", title: "My Digital Book", category: "eBooks",
+  description: "Book description.", price: 149,
+  image: "assets/books/digital-cover.jpg", imageAlt: "My Digital Book cover",
+  type: "digital", format: "eBook", fileFormats: ["PDF"] }
+```
 
-## Contact, newsletter and launch checklist
+For templates, use a category such as `Templates & Planners`, the same digital type, and explain compatible formats in the description. For photographs, put authorized image files in `assets/` and use a relative path such as `assets/templates/planner.jpg`; provide descriptive `imageAlt`. Optional `galleryImages: ["assets/books/back-cover.jpg"]` adds image gallery thumbnails.
 
-`STORE_CONTACT` in `products.js` intentionally has a blank email and no social profiles. Set these to real, controlled store channels before launch. The contact form does not pretend to send: once a support email is configured it prepares a message in the visitor's email application; otherwise it explains support is not configured. Newsletter signup is an interface only and explicitly does not save addresses until a mailing provider is connected.
+### Affiliate products / Amazon Picks
 
-Before launch, also add the real store address/social profiles, product photos and prices, shipping/refund/privacy/digital-product policies, support hours, currency/tax/shipping rules, and a production HTTPS host. The current storefront uses USD as its display currency; update the formatter and server-side currency consistently if the store sells in another currency.
+Affiliate items are managed separately in `STORE_AFFILIATE_PRODUCTS`; they do not appear in the direct catalogue, cart, or checkout. Amazon Picks remain disabled by default. Only enable `STORE_AFFILIATE_ENABLED` after an eligible account holder has an approved Associates relationship and adds approved links and authorized images/data. Do not invent IDs, links or product content or scrape Amazon. Affiliate destinations open in a new tab with sponsored/noopener/noreferrer attributes and the section displays a disclosure. Include Amazon's required Associate statement only after eligibility and approval are confirmed.
 
-## Accessibility and performance
+```js
+{ id: "affiliate-001", title: "Approved product", category: "Amazon Picks",
+  description: "Accurate short description.", type: "affiliate",
+  affiliateUrl: "APPROVED_AFFILIATE_LINK", image: "assets/affiliate/product.jpg",
+  imageAlt: "Authorized product image" }
+```
 
-The pages use semantic landmarks, labels, keyboard-operable controls, dialog labels, live status regions, responsive layouts, lazy-loaded product images and reduced-motion preferences. Fonts and sample photos are externally hosted; self-host licensed assets if you need to avoid third-party requests.
+Replace `APPROVED_AFFILIATE_LINK` with the actual authorized HTTPS URL only when ready; never put affiliate products in `STORE_PRODUCTS`.
+
+## Checkout, INR and payment security
+
+The storefront uses `Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" })`. Frontend prices are display-only and untrusted. Checkout sends product IDs, quantities and customer/shipping details to `STORE_CHECKOUT_ENDPOINT`; it never marks an order paid or grants a download. If the endpoint is missing or fails, the UI clearly reports that no payment was taken. Do not put personal UPI details, payment secrets or privileged credentials into frontend code.
+
+Before accepting orders, configure a secure backend that:
+
+1. Re-reads product prices, types and stock from a trusted server catalogue and validates quantities and customer data.
+2. Calculates shipping and applicable taxes server-side (none are invented or shown as charges by this UI) and creates a pending order.
+3. Uses an authorized payment account and secrets held only server-side to create a hosted payment session.
+4. Verifies the payment provider signature/status server-side and reconciles signed webhooks idempotently; redirects alone are not payment proof.
+5. Marks orders paid and fulfills physical items or issues short-lived protected digital download links only after verification.
+6. Uses HTTPS, validation, rate limiting, appropriate CSRF/origin protection, privacy/retention rules, refunds and fulfillment processes.
+
+Keep payment integration disabled until the legally authorized account holder and production backend are configured and tested. No personal UPI ID belongs in this repository.
+
+## Contact and launch checklist
+
+`STORE_CONTACT` intentionally has no contact details configured. Add real controlled support channels before launch. Publish accurate shipping, refund, privacy, digital-delivery, support and tax policies; verify product pricing, stock, images and backend INR configuration. No customer ratings are fabricated.
+
+## Accessibility and testing
+
+Semantic labels, keyboard-operable controls, dialog focus handling, status announcements, responsive layouts and reduced-motion support are included. Manual testing should cover the home/about/contact pages, product detail/gallery, cart and persistence, wishlist, checkout validation/backend-unavailable state, affiliate-disabled state and narrow viewport layouts. The repository has no configured browser test runner/backend, so verify payment only in a backend/provider test environment; never infer successful payment from the frontend.
