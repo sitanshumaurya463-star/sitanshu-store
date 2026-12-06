@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Discover thoughtful books, digital tools and creative goods at Sitanshu Store. Books • Ideas • Creativity.">
+  <title>Sitanshu Store — Books • Ideas • Creativity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="announcement">A little inspiration for your next big idea <span aria-hidden="true">✳</span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Sitanshu Store home"><span class="brand-mark">S<span>.</span></span><span class="brand-copy"><strong>SITANSHU STORE</strong><small>Books · Ideas · Creativity</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation" data-nav>
+        <a class="active" href="index.html" aria-current="page">Shop</a><a href="about.html">Our story</a><a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <form class="header-search" role="search" data-search-form><label class="sr-only" for="header-search-input">Search products</label><input id="header-search-input" name="q" type="search" placeholder="Search the store…" data-search-input><button aria-label="Search" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.5 4.5"></path></svg></button></form>
+        <button class="cart-trigger" type="button" data-cart-open aria-label="Open shopping bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span>Bag</span><b data-cart-count>0</b></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><span class="eyebrow"><i></i> A store for curious minds</span><h1 id="hero-title">Make room for<br><em>good ideas.</em></h1><p>Thoughtful reads, useful tools and creative little things to help you learn, make and imagine.</p><a class="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a><div class="hero-note"><span class="note-star">✳</span><span>Books · Ideas · Creativity<br><small>Curated with intention</small></span></div></div>
+      <div class="hero-art" aria-label="A warm reading nook with books and a cup of coffee" role="img"><div class="hero-sun"></div><div class="hero-plant"><i></i><i></i><i></i><i></i><b></b></div><div class="hero-table"></div><div class="hero-books"><i></i><i></i><i></i></div><div class="hero-cup"><i></i></div><span class="art-caption">A slower kind of shopping.</span></div>
+      <div class="hero-index">01 <span>/</span> 03</div>
+    </section>
+
+    <section class="shop-section wrap" id="shop" aria-labelledby="shop-title">
+      <div class="section-heading"><div><span class="eyebrow">A considered collection</span><h2 id="shop-title">Find your next <em>favourite.</em></h2></div><p>Good things for curious people.<br>Browse a little, stay awhile.</p></div>
+      <div class="shop-controls"><div class="category-list" role="group" aria-label="Filter by category" data-categories></div><label class="sort-control"><span>Sort by</span><select data-sort aria-label="Sort products"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A to Z</option></select></label></div>
+      <p class="results-status" aria-live="polite" data-results-status></p>
+      <div class="product-grid" data-product-grid aria-live="polite"></div>
+      <div class="empty-state" data-empty hidden><span>✳</span><h3>No products found</h3><p>Try another search or choose a different category.</p><button class="text-button" type="button" data-reset-filters>Clear filters <span>↗</span></button></div>
+    </section>
+
+    <section class="promise-section"><div class="wrap"><div class="section-heading promise-heading"><div><span class="eyebrow">The Sitanshu Store difference</span><h2>Small details.<br><em>Big intention.</em></h2></div><p>A good store should feel as thoughtful as the things inside it.</p></div><div class="promise-grid"><article><span class="promise-icon">✳</span><h3>Curated, not crowded</h3><p>Every pick has a purpose: to spark an idea, teach a skill or make your day a little better.</p></article><article><span class="promise-icon">⌁</span><h3>Made for real life</h3><p>Useful resources and delightful finds designed to earn their place in your routine.</p></article><article><span class="promise-icon">♡</span><h3>Independent by nature</h3><p>A growing creative shop built around curiosity, careful making and a human touch.</p></article></div></div></section>
+
+    <section class="newsletter-section wrap"><div class="newsletter-card"><div><span class="eyebrow">A thoughtful note, now and then</span><h2>Good things are <em>growing.</em></h2><p>Hear about new collections and ideas. No noise, just the occasional note.</p></div><form class="newsletter-form" data-newsletter-form><label class="sr-only" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address" required autocomplete="email"><button type="submit" class="button button-dark">Keep me posted <span>↗</span></button><p class="form-status" aria-live="polite" data-newsletter-status>Newsletter sign-up will be available once the mailing service is connected.</p></form><span class="newsletter-spark" aria-hidden="true">✳</span></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-main"><a class="brand footer-brand" href="index.html"><span class="brand-mark">S<span>.</span></span><span class="brand-copy"><strong>SITANSHU STORE</strong><small>Books · Ideas · Creativity</small></span></a><p>A small corner of the internet for<br>big ideas and thoughtful things.</p><div class="footer-links"><div><strong>Explore</strong><a href="index.html#shop">Shop all</a><a href="about.html">Our story</a><a href="contact.html">Get in touch</a></div><div><strong>Information</strong><a href="contact.html#faq">FAQs</a><a href="contact.html#support">Shipping & support</a><a href="contact.html#policies">Store policies</a></div></div></div><div class="wrap footer-bottom"><span>© <span data-year></span> Sitanshu Store. Made with intention.</span><span>Independent by nature <i>✳</i></span></div></footer>
+
+  <dialog class="site-dialog cart-dialog" data-cart-dialog aria-labelledby="cart-title"><div class="dialog-head"><div><span class="eyebrow">Your good finds</span><h2 id="cart-title">Shopping bag <span data-cart-title-count>(0)</span></h2></div><button class="icon-button" type="button" data-dialog-close aria-label="Close shopping bag">×</button></div><div class="cart-content" data-cart-content></div><div class="cart-footer" data-cart-footer></div></dialog>
+  <dialog class="site-dialog detail-dialog" data-detail-dialog aria-labelledby="detail-title"><button class="icon-button dialog-corner" type="button" data-dialog-close aria-label="Close product details">×</button><div data-detail-content></div></dialog>
+  <dialog class="site-dialog checkout-dialog" data-checkout-dialog aria-labelledby="checkout-title"><div class="dialog-head"><div><span class="eyebrow">Almost yours</span><h2 id="checkout-title">Checkout</h2></div><button class="icon-button" type="button" data-dialog-close aria-label="Close checkout">×</button></div><div class="checkout-layout"><form class="checkout-form" data-checkout-form><p class="checkout-intro">Guest checkout · No account needed</p><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><div class="shipping-fields" data-shipping-fields><h3>Delivery address</h3><label>Full name<input name="name" autocomplete="name" required></label><label>Address line<input name="address" autocomplete="street-address" required></label><div class="field-row"><label>City<input name="city" autocomplete="address-level2" required></label><label>Postcode<input name="postcode" autocomplete="postal-code" required></label></div><label>Country<input name="country" autocomplete="country-name" required></label></div><p class="checkout-note" data-checkout-note>Payment is completed through a secure checkout provided by the store.</p><button class="button button-dark button-wide" type="submit" data-checkout-submit>Continue to secure payment <span>↗</span></button><p class="form-status" role="status" aria-live="polite" data-checkout-status></p></form><aside class="order-summary"><h3>Order summary</h3><div data-order-items></div><div class="summary-line"><span>Subtotal</span><strong data-subtotal>—</strong></div><div class="summary-line"><span>Shipping</span><span>Calculated at checkout</span></div><div class="summary-line summary-total"><span>Total</span><strong data-total>—</strong></div><p>Prices shown in USD. Final shipping and taxes are calculated securely before payment.</p></aside></div></dialog>
+</body>
+</html>
