@@ -1,44 +1,39 @@
 # Sitanshu Store
 
-A small, responsive, framework-free storefront for **Sitanshu Store — Books · Ideas · Creativity**. The project is intentionally plain HTML, CSS and JavaScript so it is straightforward to maintain.
+A responsive, framework-free storefront for **Sitanshu Store — Books · Ideas · Creativity**. The home, about and contact pages, navigation, responsive layout, and local-cart functionality remain separate from external Amazon listings.
 
 ## Run locally
 
-There is no build step or package install. Serve this folder over HTTP (rather than opening individual files with `file://`, which may restrict browser storage and checkout requests):
+Serve the folder over HTTP (localStorage does not work consistently from `file://`): `python3 -m http.server 8000`, then open `http://localhost:8000`.
 
-```sh
-python3 -m http.server 8000
-```
+## Manage products
 
-Then visit `http://localhost:8000`. The home, about and contact pages are `index.html`, `about.html` and `contact.html`. Checkout is an accessible dialog, not a fourth page.
+Edit `window.STORE_PRODUCTS` in `products.js` for genuine first-party store products. The Amazon Picks list is separately maintained in `window.STORE_AFFILIATE_PRODUCTS` and never enters the local cart, wishlist, product details, or checkout. Use verified product information and authorized images only; omit unknown prices, categories, descriptions, ratings, reviews, and images rather than guessing.
 
-## Add or edit products
+The prior illustrative catalogue was removed: The Creative Habit, Slow Mornings, The Idea Garden, Color Studies No. 01, A Little Drawing Course, Everyday Notes, The Focus Kit, The Weekly Pages, Little Landscapes, For a Curious Mind, The Desk Companion, and The Learning Map. No first-party listings remain configured until genuine product details are supplied.
 
-Edit `window.STORE_PRODUCTS` in `products.js`. Each entry has an `id`, `title`, `category`, `description`, `price`, `image`, `imageAlt` and `type` (`physical` or `digital`). Optional fields include `originalPrice`, `featured`, `fileFormats` for digital products, and `rating` / `reviewCount` only when genuine review data exists. The catalogue currently contains illustrative starter content and sample prices: replace it with real product listings before launch. Product images currently use remote Unsplash image URLs; replace them with licensed store-owned assets for production.
+## Amazon Picks and affiliate setup
 
-Categories are configured in `window.STORE_CATEGORIES`. No rating is shown when the product has no supplied rating data; the sample products do not claim customer reviews.
+Five provided Amazon URLs are stored verbatim in `products.js`. Their product titles, images, descriptions, categories, prices, ratings, reviews, and availability could not be verified, so cards use neutral numbered titles and explicitly identify the missing image/listing details. No prices or product-specific claims are displayed.
 
-## Checkout and Razorpay: backend required
+Amazon links are **disabled by default** (`window.STORE_AFFILIATE_ENABLED = false`). Do not enable them unless the eligible account holder confirms authorization and compliance. After that confirmation, change the flag to `true`; the two external buttons on each card use the exact corresponding URL, open in a new tab, and carry `rel="sponsored noopener noreferrer"`. The Amazon Picks cards remain outside the local store cart and checkout. Do not treat this configuration as confirmation that an Associates account is approved.
 
-The storefront does **not** collect card details, load a Razorpay secret, claim that payment succeeded, or grant downloads. On checkout submit it sends product IDs, quantities and customer/shipping details to the same-origin endpoint configured by `window.STORE_CHECKOUT_ENDPOINT` in `products.js` (default: `/api/checkout/session`). With the current static repository this endpoint does not exist, so the page clearly reports that secure checkout is unavailable and that no payment was taken.
+When enabled, display this disclosure near the Amazon Picks section:
 
-A production backend should:
+> As an Amazon Associate I earn from qualifying purchases.
 
-1. Re-read product IDs and prices from a trusted server-side catalogue; never trust browser prices or totals.
-2. Validate stock, product type, quantity and shipping destinations, then create a pending order.
-3. Create a Razorpay order using server-side credentials stored only in environment variables / a secrets manager. Return a short-lived hosted checkout URL as `{ "checkoutUrl": "https://…" }` to the browser. Do not expose the Razorpay key secret.
-4. Verify the Razorpay signature and payment status on the server (and reconcile signed webhooks idempotently) before marking an order paid. Browser redirects are not proof of payment.
-5. Only after verified payment, issue a short-lived, authorized download link for digital files stored privately (PDF, ZIP, EPUB, etc.). Never put protected files or permanent download URLs in this static catalogue.
-6. For physical items, persist the validated shipping address, calculate shipping/tax server-side and provide fulfillment and delivery updates.
+The disclosure is hidden while Amazon links are disabled. Do not add credentials, tokens, UPI IDs, or secrets. Do not add unverified prices or availability; update product details only after checking the relevant Amazon listings and using authorized imagery.
 
-Keep test and live credentials separate. Configure HTTPS, rate limiting, input validation, CSRF/origin protections as appropriate, privacy/retention rules, order emails, cancellation/refund handling and operational monitoring before accepting live orders. No backend credentials were provided, so Razorpay and verified digital delivery remain pending.
+## Checkout / GitHub Pages
 
-## Contact, newsletter and launch checklist
+This site is static and `/api/checkout/session` is not a GitHub Pages API. Checkout preview remains available, but `STORE_CHECKOUT_ENABLED` must explicitly be `true` and `STORE_CHECKOUT_ENDPOINT` must point to a real trusted HTTPS backend before checkout can be used.
 
-`STORE_CONTACT` in `products.js` intentionally has a blank email and no social profiles. Set these to real, controlled store channels before launch. The contact form does not pretend to send: once a support email is configured it prepares a message in the visitor's email application; otherwise it explains support is not configured. Newsletter signup is an interface only and explicitly does not save addresses until a mailing provider is connected.
+Client-side INR prices are display-only. The checkout UI does not claim payment success or generate fake order confirmations. Digital delivery, fulfillment, taxes, shipping and refunds require backend implementation.
 
-Before launch, also add the real store address/social profiles, product photos and prices, shipping/refund/privacy/digital-product policies, support hours, currency/tax/shipping rules, and a production HTTPS host. The current storefront uses USD as its display currency; update the formatter and server-side currency consistently if the store sells in another currency.
+## Accessibility / storage
 
-## Accessibility and performance
+Cart and wishlist localStorage are sanitized against the first-party catalogue on load. Valid v1 cart entries migrate to v2. Dialogs support Escape, focus restoration and live announcements. Product images have a local fallback for first-party listings.
 
-The pages use semantic landmarks, labels, keyboard-operable controls, dialog labels, live status regions, responsive layouts, lazy-loaded product images and reduced-motion preferences. Fonts and sample photos are externally hosted; self-host licensed assets if you need to avoid third-party requests.
+## Checks
+
+This repository has no configured automated browser test runner or payment backend. Use manual checks on home/about/contact at narrow/mobile and desktop widths; verify keyboard operation, localStorage behavior, and genuine product information before launch. No browser or automated tests are claimed for this change.
