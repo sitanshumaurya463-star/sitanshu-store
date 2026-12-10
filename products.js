@@ -1,41 +1,82 @@
-/*
- * Sitanshu Store catalogue — beginner-friendly source of truth.
- * Prices are numeric INR amounts (e.g. 149 means ₹149). Replace sample data with
- * real product details/prices before launch. Put authorized image files in assets/.
- * Add a product image path such as assets/books/my-book.jpg; galleryImages is optional.
- *
- * Product types: physical, digital, affiliate. Never expose protected download URLs.
- * Affiliate stays disabled until approved links/account eligibility are configured.
- */
-window.STORE_CATEGORIES = ["All", "Books", "eBooks", "Digital Products", "Templates & Planners", "Creative Designs", "Educational Resources", "Other Products"];
+/* Sitanshu Store catalogue: own products and Amazon picks are kept in separate datasets. */
+window.STORE_CATEGORIES = ["All"];
 
-window.STORE_PRODUCTS = [
-  // PHYSICAL BOOK example: update title, description, INR price and local image path.
-  { id: "creative-habits", title: "The Creative Habit", category: "Books", description: "A gentle guide to building a creative practice that lasts. Make space for curiosity, small rituals and the work you want to make.", price: 149, originalPrice: 199, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85", imageAlt: "A thoughtfully arranged book", type: "physical", format: "Paperback", availability: "Available", featured: true },
-  // DIGITAL BOOK example. Files are provided only after verified server-side payment.
-  { id: "slow-mornings", title: "Slow Mornings", category: "eBooks", description: "A small digital read on making a little space for yourself and beginning the day with intention.", price: 99, image: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85", imageAlt: "Open book in soft morning light", type: "digital", format: "eBook", fileFormats: ["PDF"], availability: "Instant digital delivery after verified payment" },
-  // TEMPLATE / PLANNER example (digital).
-  { id: "idea-garden", title: "The Idea Garden", category: "Templates & Planners", description: "A considered planner for collecting, tending and growing your ideas.", price: 129, originalPrice: 179, image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=85", imageAlt: "A notebook ready for ideas", type: "digital", format: "Digital planner", fileFormats: ["PDF"], featured: true },
-  { id: "color-studies", title: "Color Studies No. 01", category: "Creative Designs", description: "A set of warm, ready-to-use abstract creative assets for personal projects.", price: 199, image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=85", imageAlt: "Colorful abstract artwork", type: "digital", format: "Digital download", fileFormats: ["PNG", "PDF"] },
-  { id: "learn-to-draw", title: "A Little Drawing Course", category: "Educational Resources", description: "Friendly lessons and prompts for finding your drawing rhythm.", price: 299, image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=85", imageAlt: "Drawing materials on a desk", type: "digital", format: "Digital course", fileFormats: ["PDF"] },
-  { id: "everyday-notes", title: "Everyday Notes", category: "Books", description: "A pocket-sized collection of prompts for a more observant day.", price: 179, image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85", imageAlt: "A stack of books", type: "physical", format: "Paperback", availability: "Available" },
-  { id: "focus-kit", title: "The Focus Kit", category: "Digital Products", description: "Simple worksheets to help turn a long list into a clear next step.", price: 149, image: "https://images.unsplash.com/photo-1455390582262-044cserve?auto=format&fit=crop&w=900&q=85", imageAlt: "A writing desk", type: "digital", format: "Digital toolkit", fileFormats: ["PDF"] },
-  { id: "weekly-pages", title: "The Weekly Pages", category: "Templates & Planners", description: "An uncluttered weekly layout for work, rest and everything between.", price: 99, image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=85", imageAlt: "Weekly planner pages", type: "digital", format: "Digital planner", fileFormats: ["PDF"] },
-  { id: "little-landscapes", title: "Little Landscapes", category: "Creative Designs", description: "A small collection of printable art inspired by quiet places.", price: 149, image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85", imageAlt: "A quiet mountain landscape", type: "digital", format: "Digital prints", fileFormats: ["JPG", "PDF"] },
-  { id: "curious-mind", title: "For a Curious Mind", category: "eBooks", description: "Short essays and questions for a little more everyday wonder.", price: 79, image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=85", imageAlt: "Books on a shelf", type: "digital", format: "eBook", fileFormats: ["PDF"] },
-  { id: "desk-companion", title: "The Desk Companion", category: "Other Products", description: "A useful printed notepad for capturing the important bits.", price: 199, image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=900&q=85", imageAlt: "Notebook and stationery", type: "physical", format: "Printed notepad", availability: "Available" },
-  { id: "learning-map", title: "The Learning Map", category: "Educational Resources", description: "A flexible workbook for planning a learning project of your own.", price: 149, image: "https://images.unsplash.com/photo-1453738773917-9c3eff1db985?auto=format&fit=crop&w=900&q=85", imageAlt: "Study notes and books", type: "physical", format: "Paperback workbook", availability: "Available" }
-];
+// No verified first-party products are currently configured. Keep Amazon listings out of
+// STORE_PRODUCTS so they cannot enter the local cart, wishlist, detail view, or checkout.
+window.STORE_PRODUCTS = [];
 
-// Add only genuine approved affiliate links and authorized product data here.
-// Leave disabled until the account holder has confirmed eligibility and approval.
+// Amazon destinations stay inactive until the eligible account holder confirms authorization
+// and compliance. The provided URLs are preserved verbatim; unknown listing details are omitted.
 window.STORE_AFFILIATE_ENABLED = false;
-window.STORE_AFFILIATE_DISCLOSURE = "Some links may be affiliate links. We may earn a commission if you purchase through them, at no extra cost to you.";
+window.STORE_AFFILIATE_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases.";
 window.STORE_AFFILIATE_PRODUCTS = [
-  // Example only — do not activate or add a destination until approved:
-  // { id: "affiliate-001", title: "Example", category: "Amazon Picks", description: "Short summary.", image: "assets/affiliate/product.jpg", imageAlt: "Product image", type: "affiliate", affiliateUrl: "APPROVED_AFFILIATE_LINK" }
+  { id: "amazon-product-1", title: "Amazon Product 1", type: "affiliate", affiliateUrl: "https://link.amazon/B0bTr6d3i" },
+  { id: "amazon-product-2", title: "Amazon Product 2", type: "affiliate", affiliateUrl: "https://link.amazon/B0eIyQlo5" },
+  { id: "amazon-product-3", title: "Amazon Product 3", type: "affiliate", affiliateUrl: "https://link.amazon/B015CdAnE" },
+  { id: "amazon-product-4", title: "Amazon Product 4", type: "affiliate", affiliateUrl: "https://link.amazon/B0318qLGP" },
+  { id: "amazon-product-5", title: "Amazon Product 5", type: "affiliate", affiliateUrl: "https://link.amazon/B0dy1vcOD" }
 ];
+
+// Add an independent, responsive Amazon Picks section on the home page. It deliberately does
+// not use the store's product-card/cart system, and keeps its links inert until enabled above.
+document.addEventListener("DOMContentLoaded", () => {
+  const shop = document.querySelector(".shop-section");
+  if (!shop || document.querySelector("[data-amazon-picks]")) return;
+
+  const section = document.createElement("section");
+  section.className = "amazon-picks-section wrap";
+  section.dataset.amazonPicks = "";
+  section.setAttribute("aria-labelledby", "amazon-picks-title");
+  section.innerHTML = `
+    <style>
+      .amazon-picks-section{margin-block:clamp(3rem,7vw,6rem);padding:clamp(1.25rem,4vw,3rem);border:1px solid rgba(201,170,126,.28);border-radius:24px;background:radial-gradient(ellipse at 90% 0%,rgba(124,92,173,.14),transparent 42%),linear-gradient(145deg,#17172a,#10111d);color:#f8f5f0}
+      .amazon-picks-section .section-heading{align-items:end;gap:1rem}
+      .amazon-picks-section h2{color:inherit}
+      .amazon-picks-intro{max-width:38rem;color:rgba(248,245,240,.72);line-height:1.65}
+      .amazon-picks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin-top:1.75rem}
+      .amazon-pick-card{display:flex;min-width:0;flex-direction:column;padding:1rem;border:1px solid rgba(248,245,240,.13);border-radius:17px;background:rgba(255,255,255,.045)}
+      .amazon-pick-unavailable{display:grid;min-height:145px;place-items:center;padding:1rem;border-radius:12px;background:linear-gradient(135deg,rgba(248,245,240,.08),rgba(124,92,173,.11));color:rgba(248,245,240,.62);text-align:center;font-size:.88rem}
+      .amazon-pick-card h3{margin:1rem 0 .4rem;color:#fff;font-size:1.05rem;overflow-wrap:anywhere}
+      .amazon-pick-note{margin:0 0 1rem;color:rgba(248,245,240,.68);font-size:.88rem;line-height:1.5}
+      .amazon-pick-actions{display:grid;gap:.55rem;margin-top:auto}
+      .amazon-pick-link{display:block;padding:.72rem .8rem;border:1px solid rgba(220,190,145,.65);border-radius:999px;color:#fff;text-align:center;text-decoration:none;font-weight:600;transition:background .2s ease,transform .2s ease}
+      .amazon-pick-link[data-amazon-disabled="true"]{opacity:.55;cursor:not-allowed}
+      .amazon-pick-link:not([data-amazon-disabled="true"]):hover{background:rgba(220,190,145,.16);transform:translateY(-1px)}
+      .amazon-picks-status{margin:1.25rem 0 0;color:rgba(248,245,240,.72);font-size:.88rem;line-height:1.6}
+      .amazon-picks-disclosure{margin:1rem 0 0;color:#f8f5f0;font-size:.88rem}
+      @media(max-width:520px){.amazon-picks-section{border-radius:18px}.amazon-picks-grid{grid-template-columns:1fr 1fr;gap:.65rem}.amazon-pick-card{padding:.7rem}.amazon-pick-unavailable{min-height:110px;padding:.6rem;font-size:.78rem}.amazon-pick-card h3{font-size:.95rem}.amazon-pick-link{padding:.65rem .45rem;font-size:.82rem}}
+      @media(max-width:350px){.amazon-picks-grid{grid-template-columns:1fr}}
+      @media(prefers-reduced-motion:reduce){.amazon-pick-link{transition:none}}
+    </style>
+    <div class="section-heading"><div><span class="eyebrow">A few finds beyond our own shop</span><h2 id="amazon-picks-title">Amazon <em>Picks.</em></h2></div><p class="amazon-picks-intro">Browse these external Amazon listings. Product information is shown only when verified.</p></div>
+    <div class="amazon-picks-grid" data-amazon-picks-grid></div>
+    <p class="amazon-picks-status" data-amazon-picks-status></p>
+    <p class="amazon-picks-disclosure" data-amazon-picks-disclosure hidden></p>`;
+
+  const cards = window.STORE_AFFILIATE_PRODUCTS.map(product => {
+    const url = String(product.affiliateUrl);
+    const disabled = window.STORE_AFFILIATE_ENABLED !== true;
+    const disabledAttribute = disabled ? ' data-amazon-disabled="true" aria-disabled="true" tabindex="-1"' : "";
+    return `<article class="amazon-pick-card"><div class="amazon-pick-unavailable" role="img" aria-label="Product image not verified">Product image not verified</div><h3>${product.title}</h3><p class="amazon-pick-note">Listing details have not been verified.</p><div class="amazon-pick-actions"><a class="amazon-pick-link" href="${url}" target="_blank" rel="sponsored noopener noreferrer"${disabledAttribute}>View on Amazon</a><a class="amazon-pick-link" href="${url}" target="_blank" rel="sponsored noopener noreferrer"${disabledAttribute}>Buy on Amazon</a></div></article>`;
+  }).join("");
+  section.querySelector("[data-amazon-picks-grid]").innerHTML = cards;
+  const enabled = window.STORE_AFFILIATE_ENABLED === true;
+  section.querySelector("[data-amazon-picks-status]").textContent = enabled
+    ? "Amazon links open the corresponding external product listing. Prices and availability are not displayed because they have not been verified."
+    : "Amazon links are disabled pending confirmation of account-holder authorization and compliance. Product titles, images, descriptions, categories, prices, ratings and availability have not been verified.";
+  if (enabled) {
+    const disclosure = section.querySelector("[data-amazon-picks-disclosure]");
+    disclosure.textContent = window.STORE_AFFILIATE_DISCLOSURE;
+    disclosure.hidden = false;
+  }
+  shop.insertAdjacentElement("afterend", section);
+});
+
+document.addEventListener("click", event => {
+  const link = event.target.closest?.("[data-amazon-disabled='true']");
+  if (link) event.preventDefault();
+});
+
 window.STORE_CONTACT = { email: "", socials: [] };
 window.STORE_CURRENCY = "INR";
-// Backend must price items from its trusted catalogue and verify payment before fulfillment.
 window.STORE_CHECKOUT_ENDPOINT = "/api/checkout/session";

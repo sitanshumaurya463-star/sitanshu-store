@@ -1,6 +1,6 @@
 # Sitanshu Store
 
-A responsive, framework-free storefront for **Sitanshu Store — Books · Ideas · Creativity**. The original three main pages (`index.html`, `about.html`, `contact.html`) remain; product details and checkout are dialogs.
+A responsive, framework-free storefront for **Sitanshu Store — Books · Ideas · Creativity**. The home, about and contact pages, navigation, responsive layout, and local-cart functionality remain separate from external Amazon listings.
 
 ## Run locally
 
@@ -8,20 +8,32 @@ Serve the folder over HTTP (localStorage does not work consistently from `file:/
 
 ## Manage products
 
-Edit `window.STORE_PRODUCTS` in `products.js`. Keep IDs unique, use numeric INR prices, accurate descriptions and authorized images. Example physical books use `type: "physical"`; digital books, templates and files use `type: "digital"`. Put public product artwork under `assets/` and use descriptive `imageAlt`. Paid downloads must never be stored at public URLs in this repository. Failed images fall back to `assets/image-placeholder.svg`.
+Edit `window.STORE_PRODUCTS` in `products.js` for genuine first-party store products. The Amazon Picks list is separately maintained in `window.STORE_AFFILIATE_PRODUCTS` and never enters the local cart, wishlist, product details, or checkout. Use verified product information and authorized images only; omit unknown prices, categories, descriptions, ratings, reviews, and images rather than guessing.
 
-Affiliate products are separate in `STORE_AFFILIATE_PRODUCTS`, excluded from cart and checkout, and disabled by default. Only enable after account-holder eligibility and authorization. Links are restricted to HTTPS Amazon domains and the visible disclosure remains in the picks section. Do not invent links, tracking IDs or scraped content.
+The prior illustrative catalogue was removed: The Creative Habit, Slow Mornings, The Idea Garden, Color Studies No. 01, A Little Drawing Course, Everyday Notes, The Focus Kit, The Weekly Pages, Little Landscapes, For a Curious Mind, The Desk Companion, and The Learning Map. No first-party listings remain configured until genuine product details are supplied.
+
+## Amazon Picks and affiliate setup
+
+Five provided Amazon URLs are stored verbatim in `products.js`. Their product titles, images, descriptions, categories, prices, ratings, reviews, and availability could not be verified, so cards use neutral numbered titles and explicitly identify the missing image/listing details. No prices or product-specific claims are displayed.
+
+Amazon links are **disabled by default** (`window.STORE_AFFILIATE_ENABLED = false`). Do not enable them unless the eligible account holder confirms authorization and compliance. After that confirmation, change the flag to `true`; the two external buttons on each card use the exact corresponding URL, open in a new tab, and carry `rel="sponsored noopener noreferrer"`. The Amazon Picks cards remain outside the local store cart and checkout. Do not treat this configuration as confirmation that an Associates account is approved.
+
+When enabled, display this disclosure near the Amazon Picks section:
+
+> As an Amazon Associate I earn from qualifying purchases.
+
+The disclosure is hidden while Amazon links are disabled. Do not add credentials, tokens, UPI IDs, or secrets. Do not add unverified prices or availability; update product details only after checking the relevant Amazon listings and using authorized imagery.
 
 ## Checkout / GitHub Pages
 
-This site is static and `/api/checkout/session` is not a GitHub Pages API. Checkout preview remains available, but `STORE_CHECKOUT_ENABLED` must explicitly be `true` and `STORE_CHECKOUT_ENDPOINT` must be a configured HTTPS endpoint before any customer information is sent. Set these only after the legally authorized account holder has a production backend. The backend must use trusted server-side catalogue pricing, validate customer/order data, calculate tax/shipping, create hosted payment sessions and verify signed payment status/webhooks before marking orders paid or issuing downloads. No personal UPI ID, payment credential or secret belongs in frontend files.
+This site is static and `/api/checkout/session` is not a GitHub Pages API. Checkout preview remains available, but `STORE_CHECKOUT_ENABLED` must explicitly be `true` and `STORE_CHECKOUT_ENDPOINT` must point to a real trusted HTTPS backend before checkout can be used.
 
 Client-side INR prices are display-only. The checkout UI does not claim payment success or generate fake order confirmations. Digital delivery, fulfillment, taxes, shipping and refunds require backend implementation.
 
 ## Accessibility / storage
 
-Cart and wishlist localStorage are sanitized against the direct catalogue on load. Valid v1 cart entries migrate to v2. Dialogs support Escape, focus restoration and live announcements. Product image galleries have buttons, thumbnail navigation and arrow-key support. Contact/social URLs allow only HTTPS, mailto or tel as appropriate.
+Cart and wishlist localStorage are sanitized against the first-party catalogue on load. Valid v1 cart entries migrate to v2. Dialogs support Escape, focus restoration and live announcements. Product images have a local fallback for first-party listings.
 
 ## Checks
 
-This repository has no configured automated browser test runner or payment backend. Use manual checks on home/about/contact at narrow/mobile and desktop widths; verify keyboard operation, localStorage migration/corruption, image fallback, checkout-disabled behavior and contact links before deployment. No payment behavior can be verified without a real configured backend.
+This repository has no configured automated browser test runner or payment backend. Use manual checks on home/about/contact at narrow/mobile and desktop widths; verify keyboard operation, localStorage behavior, and genuine product information before launch. No browser or automated tests are claimed for this change.
