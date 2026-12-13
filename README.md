@@ -22,6 +22,10 @@ The disclosure is displayed near the Amazon Picks section:
 
 > As an Amazon Associate I earn from qualifying purchases.
 
+## External Written.app book
+
+A separate book card links to the supplied Written.app book page. Its listing details, including a product title, image, and price, have not been verified; the card uses a neutral label and makes no product claims.
+
 Do not add credentials, tokens, UPI IDs, or secrets. Do not add unverified prices or availability; update product details only after checking the relevant Amazon listings and using authorized imagery.
 
 ## Checkout / GitHub Pages
