@@ -14,15 +14,15 @@ The prior illustrative catalogue was removed: The Creative Habit, Slow Mornings,
 
 ## Amazon Picks and affiliate setup
 
-Five provided Amazon URLs are stored verbatim in `products.js`. Their product titles, images, descriptions, categories, prices, ratings, reviews, and availability could not be verified, so cards use neutral numbered titles and explicitly identify the missing image/listing details. No prices or product-specific claims are displayed.
+Six Amazon URLs are stored verbatim in `products.js`. The product titles, images, descriptions, categories, prices, ratings, reviews, and availability have not been verified, so cards use neutral numbered titles and identify missing listing details. No prices or product-specific claims are displayed.
 
-Amazon links are **disabled by default** (`window.STORE_AFFILIATE_ENABLED = false`). Do not enable them unless the eligible account holder confirms authorization and compliance. After that confirmation, change the flag to `true`; the two external buttons on each card use the exact corresponding URL, open in a new tab, and carry `rel="sponsored noopener noreferrer"`. The Amazon Picks cards remain outside the local store cart and checkout. Do not treat this configuration as confirmation that an Associates account is approved.
+Amazon links are enabled (`window.STORE_AFFILIATE_ENABLED = true`) for the affiliate URLs supplied for this integration. The two external buttons on each card use the exact corresponding URL, open in a new tab, and carry `rel="sponsored noopener noreferrer"`. The Amazon Picks cards remain outside the local store cart and checkout. Review the URLs and current Associates account/policy requirements before publishing.
 
-When enabled, display this disclosure near the Amazon Picks section:
+The disclosure is displayed near the Amazon Picks section:
 
 > As an Amazon Associate I earn from qualifying purchases.
 
-The disclosure is hidden while Amazon links are disabled. Do not add credentials, tokens, UPI IDs, or secrets. Do not add unverified prices or availability; update product details only after checking the relevant Amazon listings and using authorized imagery.
+Do not add credentials, tokens, UPI IDs, or secrets. Do not add unverified prices or availability; update product details only after checking the relevant Amazon listings and using authorized imagery.
 
 ## Checkout / GitHub Pages
 

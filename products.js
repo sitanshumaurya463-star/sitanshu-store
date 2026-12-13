@@ -5,20 +5,21 @@ window.STORE_CATEGORIES = ["All"];
 // STORE_PRODUCTS so they cannot enter the local cart, wishlist, detail view, or checkout.
 window.STORE_PRODUCTS = [];
 
-// Amazon destinations stay inactive until the eligible account holder confirms authorization
-// and compliance. The provided URLs are preserved verbatim; unknown listing details are omitted.
-window.STORE_AFFILIATE_ENABLED = false;
+// Affiliate links are enabled for the URLs supplied for this integration. Unknown listing
+// details are omitted; supplied URLs are preserved verbatim.
+window.STORE_AFFILIATE_ENABLED = true;
 window.STORE_AFFILIATE_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases.";
 window.STORE_AFFILIATE_PRODUCTS = [
   { id: "amazon-product-1", title: "Amazon Product 1", type: "affiliate", affiliateUrl: "https://link.amazon/B0bTr6d3i" },
   { id: "amazon-product-2", title: "Amazon Product 2", type: "affiliate", affiliateUrl: "https://link.amazon/B0eIyQlo5" },
   { id: "amazon-product-3", title: "Amazon Product 3", type: "affiliate", affiliateUrl: "https://link.amazon/B015CdAnE" },
   { id: "amazon-product-4", title: "Amazon Product 4", type: "affiliate", affiliateUrl: "https://link.amazon/B0318qLGP" },
-  { id: "amazon-product-5", title: "Amazon Product 5", type: "affiliate", affiliateUrl: "https://link.amazon/B0dy1vcOD" }
+  { id: "amazon-product-5", title: "Amazon Product 5", type: "affiliate", affiliateUrl: "https://link.amazon/B0dy1vcOD" },
+  { id: "amazon-product-6", title: "Amazon Product 6", type: "affiliate", affiliateUrl: "https://link.amazon/B052Wcy3A" }
 ];
 
 // Add an independent, responsive Amazon Picks section on the home page. It deliberately does
-// not use the store's product-card/cart system, and keeps its links inert until enabled above.
+// not use the store's product-card/cart system, keeping external purchases outside local checkout.
 document.addEventListener("DOMContentLoaded", () => {
   const shop = document.querySelector(".shop-section");
   if (!shop || document.querySelector("[data-amazon-picks]")) return;
