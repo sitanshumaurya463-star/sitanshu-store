@@ -15,7 +15,8 @@ window.STORE_AFFILIATE_PRODUCTS = [
   { id: "amazon-product-3", title: "Amazon Product 3", type: "affiliate", affiliateUrl: "https://link.amazon/B015CdAnE" },
   { id: "amazon-product-4", title: "Amazon Product 4", type: "affiliate", affiliateUrl: "https://link.amazon/B0318qLGP" },
   { id: "amazon-product-5", title: "Amazon Product 5", type: "affiliate", affiliateUrl: "https://link.amazon/B0dy1vcOD" },
-  { id: "amazon-product-6", title: "Amazon Product 6", type: "affiliate", affiliateUrl: "https://link.amazon/B052Wcy3A" }
+  { id: "amazon-product-6", title: "Amazon Product 6", type: "affiliate", affiliateUrl: "https://link.amazon/B052Wcy3A" },
+  { id: "amazon-product-7", title: "Amazon Product 7", type: "affiliate", affiliateUrl: "https://amzn.to/3UIuB4y" }
 ];
 
 // Add an independent, responsive Amazon Picks section on the home page. It deliberately does
